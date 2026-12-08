@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-005610-C96F-HageleRefinedBMV94AllDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H,K\\in M_d(\\mathbb C)$ be Hermitian. Let $\\mathcal W_{9,4}$ be the set of $\\binom{13}{4}=715$ ordered words containing nine first letters and four second letters. Evaluate $w(e^H,e^K)$ by replacing the letters by $e^H$ and $e^K$ and multiplying in the order of the word. Does the following inequality hold for every finite dimension $d$ and all such $H,K$?\n\n$$\n\\frac{1}{715}\\sum_{w\\in\\mathcal W_{9,4}}\n\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n\\;\\ge\\;\\operatorname{Tr}\\bigl(\\exp(9H+4K)\\bigr).\n$$\n\nThe average is real because reversing the words pairs complex conjugate traces. The trace on the right is real because $\\exp(9H+4K)$ is Hermitian. Lean expresses the inequality in $\\mathbb R$ by taking the real parts.",
+          "title": "Hägele’s refined Bessis–Moussa–Villani lower bound at (9,4) in all finite dimensions",
+          "value": "This bidegree tests the Golden–Thompson-type lower bound for the average of 715 ordered products beyond the dimension range covered by Theorem 1."
+        },
+        "zh": {
+          "statement": "设 $H,K\\in M_d(\\mathbb C)$ 为 Hermitian 矩阵。令 $\\mathcal W_{9,4}$ 为恰含九个第一种字母和四个第二种字母的 $\\binom{13}{4}=715$ 个有序词。将两种字母分别替换为 $e^H$ 和 $e^K$，按词的顺序相乘，得到 $w(e^H,e^K)$。对于任意有限维数 $d$ 和任意这样的 $H,K$，下列不等式是否成立？\n\n$$\n\\frac{1}{715}\\sum_{w\\in\\mathcal W_{9,4}}\n\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n\\;\\ge\\;\\operatorname{Tr}\\bigl(\\exp(9H+4K)\\bigr).\n$$\n\n反转词序将各项迹与其复共轭配对，因此平均迹为实数。右侧的 $\\exp(9H+4K)$ 为 Hermitian 矩阵，其迹也为实数。Lean 取两侧的实部，在 $\\mathbb R$ 中表述该不等式。",
+          "title": "Hägele 精化 Bessis–Moussa–Villani 猜想在 (9,4) 的任意有限维下界",
+          "value": "该参数在 Theorem 1 已覆盖的维数范围之外，检验 715 项有序乘积的平均迹是否满足 Golden–Thompson 型下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, PDF p. 2, §1, Equation (1), lower inequality L_{9,4}, and Theorem 1. See PDF p. 3, Lemma 2, and PDF p. 8, §7(ii)–(iii).",
+        "path": "README.md",
+        "prior_credit": "Daniel Hägele proposed the general refinement (Open Quantum Problems, Problem 40). In v1, Theorem 1 proves this bidegree in d ≤ 2. Lemma 2 gives the implication from the product comparison on positive exponentials to the exponential lower bound.",
+        "revision": "3ef285e2494e76e9345dc1162a0031b9edc8a7c8",
+        "sha256": "a1bce63a8f4ea455e1cebfc581f55be179bb6c5436de160b98672bb93bb335e4"
+      },
+      "state": "preparing",
+      "target_digest": "9af58ee448adc4bb6533f83421384fe7e4c7330ecf252e65a9e566633f930190"
+    }
+  }
 }
