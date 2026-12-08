@@ -24,6 +24,30 @@
           "value": "该参数在 Theorem 1 已覆盖的维数范围之外，检验 715 项有序乘积的平均迹是否满足 Golden–Thompson 型下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper's usual positive sizes are represented directly. Lean additionally admits Fin 0. Every trace on the empty index type is zero, so d = 0 contributes the equality 0 ≤ 0. In dimension one and for commuting H and K the two quantities agree as well.",
+        "correspondence": {
+          "conclusion": "The real trace of exp(9H + 4K) is at most the real part of the mean of all traces of the ordered products. Reversal conjugates each word trace and permutes the list, so the mean is real. The exponential trace is real by self-adjointness.",
+          "correspondence": "Set α = H and β = K. The paper's A_{9,4} is the trace of S_{13,4} divided by 715, and trace linearity gives the frozen list sum. Real parts preserve both displayed real quantities. The paper writes the mean on the right of ≤ in Eq. (1), and the manuscript writes the same order as ≥.",
+          "definitions": "The word enumeration branches on the first letter and consumes one copy of that letter. The two first-letter classes are disjoint and the empty word is the unique base case, so each admissible length-13 word occurs exactly once. Substitution uses left multiplication in word order and the trace sum is divided by binomial(13,4) = 715.",
+          "hypotheses": "H.IsHermitian and K.IsHermitian are the adjoint-symmetry conditions on H and K. Their exponentials are Hermitian positive definite in positive dimension. The target imposes Hermitian symmetry directly on the inputs to the exponential.",
+          "reviewer": "site-review-3OofCCqQT3Fb8gX280OX9JdkVZQlq_eok8WJTIKQ2Eo",
+          "scope": "Daniel Hägele proposed the general refinement in Open Quantum Problems Problem 40 and states its lower side in arXiv:2611.00129v1, §1, Eq. (1). The registered statement specializes it to (9,4). Theorem 1 covers d ≤ 2 for this bidegree. Section 7(ii)–(iii) discusses earlier untreated or open bidegrees. The fixed trureturing commit supplies the subsequent Lean proof.",
+          "source_statement": "Hägele's arXiv:2611.00129v1, PDF p. 2, §1, Eq. (1), left inequality L_{n,m} at n = 9, m = 4, with the word mean defined immediately above the equation."
+        },
+        "dependencies": "The target imports Mathlib for complex matrices, Hermitian symmetry, unnormalized trace, and the power-series exponential in the matrix L2 operator norm. Its word list and evaluation are defined in the frozen file. The proof candidate separately imports the fixed trureturing module providing exponential_bound94.",
+        "domains": "For every finite size d, H and K range over all complex Hermitian matrices of that same size. Fin d indexes rows and columns. The two natural-number letter counts are fixed to 9 and 4, and the order relation is real.",
+        "evidence": {
+          "audit_sha256": "9a12f2f0d4303b5a63ea7801e2ed68b1fbdf76efb482795d44268f24db31e059",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edcee0169fe727196390a2eb579d95dd677cefb94ca458af30ed3846d94daeb6"
+        },
+        "nonvacuity": "For d = 1 all scalar real pairs give Hermitian inputs. For H = K = 0 and every positive d both exponentials are identity matrices and the two sides equal d. The target quantifies over noncommuting Hermitian pairs too.",
+        "preparer": "site-publication-3ef285e2494e76e9345dc1162a0031b9edc8a7c8",
+        "reviewer": "site-review-3OofCCqQT3Fb8gX280OX9JdkVZQlq_eok8WJTIKQ2Eo",
+        "source_sha256": "a1bce63a8f4ea455e1cebfc581f55be179bb6c5436de160b98672bb93bb335e4",
+        "target_digest": "9af58ee448adc4bb6533f83421384fe7e4c7330ecf252e65a9e566633f930190"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "3ef285e2494e76e9345dc1162a0031b9edc8a7c8",
         "sha256": "a1bce63a8f4ea455e1cebfc581f55be179bb6c5436de160b98672bb93bb335e4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9af58ee448adc4bb6533f83421384fe7e4c7330ecf252e65a9e566633f930190"
     }
   }
