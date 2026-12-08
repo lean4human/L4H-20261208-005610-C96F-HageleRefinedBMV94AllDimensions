@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper's usual positive sizes are represented directly. Lean additionally admits Fin 0. Every trace on the empty index type is zero, so d = 0 contributes the equality 0 ≤ 0. In dimension one and for commuting H and K the two quantities agree as well.",
+      "clause": "finite-hermitian-inputs",
+      "conclusion": "The real trace of exp(9H + 4K) is at most the real part of the mean of all traces of the ordered products. Reversal conjugates each word trace and permutes the list, so the mean is real. The exponential trace is real by self-adjointness.",
+      "definitions": "Complex square matrices of size d are functions on Fin d × Fin d, and IsHermitian means equality with conjugate transpose.",
+      "dependencies": "The target imports Mathlib for complex matrices, Hermitian symmetry, unnormalized trace, and the power-series exponential in the matrix L2 operator norm. Its word list and evaluation are defined in the frozen file. The proof candidate separately imports the fixed trureturing module providing exponential_bound94.",
+      "hypotheses": "H.IsHermitian and K.IsHermitian are the adjoint-symmetry conditions on H and K. Their exponentials are Hermitian positive definite in positive dimension. The target imposes Hermitian symmetry directly on the inputs to the exponential.",
+      "nonvacuity": "For d = 1 all scalar real pairs give Hermitian inputs. For H = K = 0 and every positive d both exponentials are identity matrices and the two sides equal d. The target quantifies over noncommuting Hermitian pairs too.",
+      "quantifiers": "For every finite size d, H and K range over all complex Hermitian matrices of that same size. Fin d indexes rows and columns. The two natural-number letter counts are fixed to 9 and 4, and the order relation is real.",
+      "scope_and_credit": "Daniel Hägele proposed the general refinement in Open Quantum Problems Problem 40 and states its lower side in arXiv:2611.00129v1, §1, Eq. (1). The registered statement specializes it to (9,4). Theorem 1 covers d ≤ 2 for this bidegree. Section 7(ii)–(iii) discusses earlier untreated or open bidegrees. The fixed trureturing commit supplies the subsequent Lean proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper's usual positive sizes are represented directly. Lean additionally admits Fin 0. Every trace on the empty index type is zero, so d = 0 contributes the equality 0 ≤ 0. In dimension one and for commuting H and K the two quantities agree as well.",
+      "clause": "word-count",
+      "conclusion": "The right side is the uniform mean over all 715 ordered words. Distinct words with equal matrix evaluations still each contribute their own trace.",
+      "definitions": "The word enumeration branches on the first letter and consumes one copy of that letter. The two first-letter classes are disjoint and the empty word is the unique base case, so each admissible length-13 word occurs exactly once. Substitution uses left multiplication in word order and the trace sum is divided by binomial(13,4) = 715.",
+      "dependencies": "The target imports Mathlib for complex matrices, Hermitian symmetry, unnormalized trace, and the power-series exponential in the matrix L2 operator norm. Its word list and evaluation are defined in the frozen file. The proof candidate separately imports the fixed trureturing module providing exponential_bound94.",
+      "hypotheses": "H.IsHermitian and K.IsHermitian are the adjoint-symmetry conditions on H and K. Their exponentials are Hermitian positive definite in positive dimension. The target imposes Hermitian symmetry directly on the inputs to the exponential.",
+      "nonvacuity": "For d = 1 all scalar real pairs give Hermitian inputs. For H = K = 0 and every positive d both exponentials are identity matrices and the two sides equal d. The target quantifies over noncommuting Hermitian pairs too.",
+      "quantifiers": "For every finite size d, H and K range over all complex Hermitian matrices of that same size. Fin d indexes rows and columns. The two natural-number letter counts are fixed to 9 and 4, and the order relation is real.",
+      "scope_and_credit": "Daniel Hägele proposed the general refinement in Open Quantum Problems Problem 40 and states its lower side in arXiv:2611.00129v1, §1, Eq. (1). The registered statement specializes it to (9,4). Theorem 1 covers d ≤ 2 for this bidegree. Section 7(ii)–(iii) discusses earlier untreated or open bidegrees. The fixed trureturing commit supplies the subsequent Lean proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper's usual positive sizes are represented directly. Lean additionally admits Fin 0. Every trace on the empty index type is zero, so d = 0 contributes the equality 0 ≤ 0. In dimension one and for commuting H and K the two quantities agree as well.",
+      "clause": "ordered-evaluation",
+      "conclusion": "The application passes exp H as A and exp K as B and sums their unnormalized word traces.",
+      "definitions": "The Boolean true selects A and false selects B. The recursion multiplies the selected matrix on the left of the tail product, and the empty product is the identity.",
+      "dependencies": "The target imports Mathlib for complex matrices, Hermitian symmetry, unnormalized trace, and the power-series exponential in the matrix L2 operator norm. Its word list and evaluation are defined in the frozen file. The proof candidate separately imports the fixed trureturing module providing exponential_bound94.",
+      "hypotheses": "H.IsHermitian and K.IsHermitian are the adjoint-symmetry conditions on H and K. Their exponentials are Hermitian positive definite in positive dimension. The target imposes Hermitian symmetry directly on the inputs to the exponential.",
+      "nonvacuity": "For d = 1 all scalar real pairs give Hermitian inputs. For H = K = 0 and every positive d both exponentials are identity matrices and the two sides equal d. The target quantifies over noncommuting Hermitian pairs too.",
+      "quantifiers": "For every finite size d, H and K range over all complex Hermitian matrices of that same size. Fin d indexes rows and columns. The two natural-number letter counts are fixed to 9 and 4, and the order relation is real.",
+      "scope_and_credit": "Daniel Hägele proposed the general refinement in Open Quantum Problems Problem 40 and states its lower side in arXiv:2611.00129v1, §1, Eq. (1). The registered statement specializes it to (9,4). Theorem 1 covers d ≤ 2 for this bidegree. Section 7(ii)–(iii) discusses earlier untreated or open bidegrees. The fixed trureturing commit supplies the subsequent Lean proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper's usual positive sizes are represented directly. Lean additionally admits Fin 0. Every trace on the empty index type is zero, so d = 0 contributes the equality 0 ≤ 0. In dimension one and for commuting H and K the two quantities agree as well.",
+      "clause": "trace-inequality",
+      "conclusion": "The real trace of exp(9H + 4K) is at most the real part of the mean of all traces of the ordered products. Reversal conjugates each word trace and permutes the list, so the mean is real. The exponential trace is real by self-adjointness.",
+      "definitions": "The scalar multiples by 9 and 4 are real scalar actions, exp is the matrix power-series exponential, and Matrix.trace is the unnormalized trace.",
+      "dependencies": "The target imports Mathlib for complex matrices, Hermitian symmetry, unnormalized trace, and the power-series exponential in the matrix L2 operator norm. Its word list and evaluation are defined in the frozen file. The proof candidate separately imports the fixed trureturing module providing exponential_bound94.",
+      "hypotheses": "H.IsHermitian and K.IsHermitian are the adjoint-symmetry conditions on H and K. Their exponentials are Hermitian positive definite in positive dimension. The target imposes Hermitian symmetry directly on the inputs to the exponential.",
+      "nonvacuity": "For d = 1 all scalar real pairs give Hermitian inputs. For H = K = 0 and every positive d both exponentials are identity matrices and the two sides equal d. The target quantifies over noncommuting Hermitian pairs too.",
+      "quantifiers": "For every finite size d, H and K range over all complex Hermitian matrices of that same size. Fin d indexes rows and columns. The two natural-number letter counts are fixed to 9 and 4, and the order relation is real.",
+      "scope_and_credit": "Daniel Hägele proposed the general refinement in Open Quantum Problems Problem 40 and states its lower side in arXiv:2611.00129v1, §1, Eq. (1). The registered statement specializes it to (9,4). Theorem 1 covers d ≤ 2 for this bidegree. Section 7(ii)–(iii) discusses earlier untreated or open bidegrees. The fixed trureturing commit supplies the subsequent Lean proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper's usual positive sizes are represented directly. Lean additionally admits Fin 0. Every trace on the empty index type is zero, so d = 0 contributes the equality 0 ≤ 0. In dimension one and for commuting H and K the two quantities agree as well.",
+      "clause": "real-traces",
+      "conclusion": "The real trace of exp(9H + 4K) is at most the real part of the mean of all traces of the ordered products. Reversal conjugates each word trace and permutes the list, so the mean is real. The exponential trace is real by self-adjointness.",
+      "definitions": "Complex.re is the real-part projection. Conjugate transpose reverses word products and complex conjugates their traces, which pairs words in the full list.",
+      "dependencies": "The target imports Mathlib for complex matrices, Hermitian symmetry, unnormalized trace, and the power-series exponential in the matrix L2 operator norm. Its word list and evaluation are defined in the frozen file. The proof candidate separately imports the fixed trureturing module providing exponential_bound94.",
+      "hypotheses": "H.IsHermitian and K.IsHermitian are the adjoint-symmetry conditions on H and K. Their exponentials are Hermitian positive definite in positive dimension. The target imposes Hermitian symmetry directly on the inputs to the exponential.",
+      "nonvacuity": "For d = 1 all scalar real pairs give Hermitian inputs. For H = K = 0 and every positive d both exponentials are identity matrices and the two sides equal d. The target quantifies over noncommuting Hermitian pairs too.",
+      "quantifiers": "For every finite size d, H and K range over all complex Hermitian matrices of that same size. Fin d indexes rows and columns. The two natural-number letter counts are fixed to 9 and 4, and the order relation is real.",
+      "scope_and_credit": "Daniel Hägele proposed the general refinement in Open Quantum Problems Problem 40 and states its lower side in arXiv:2611.00129v1, §1, Eq. (1). The registered statement specializes it to (9,4). Theorem 1 covers d ≤ 2 for this bidegree. Section 7(ii)–(iii) discusses earlier untreated or open bidegrees. The fixed trureturing commit supplies the subsequent Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edcee0169fe727196390a2eb579d95dd677cefb94ca458af30ed3846d94daeb6",
+  "repository": "lean4human/L4H-20261208-005610-C96F-HageleRefinedBMV94AllDimensions",
+  "reviewer_operation": "site-review-3OofCCqQT3Fb8gX280OX9JdkVZQlq_eok8WJTIKQ2Eo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the v1 paper at Eq. (1), its definition of the mean and Hermitian domain, Theorem 1, Lemma 2, and §7(ii)–(iii). The frozen manuscript and Lean cover the full lower inequality specialized to (9,4), with exact factors, order, count, unnormalized traces and the universal dimension and Hermitian input conditions. The real-part projection is exact after word reversal and Hermitian symmetry. The empty-matrix case adds an equality. Theorem 1 gives this bidegree for d ≤ 2. The remaining dimensions lie beyond the stated results in this v1, and §7 discusses earlier cases. The source attribution is to the general refinement and its specialization. The stronger product comparison and the later Lean proof supply independent resolution evidence.",
+  "source_digest": "a1bce63a8f4ea455e1cebfc581f55be179bb6c5436de160b98672bb93bb335e4",
+  "target_id": "proposition"
+}
