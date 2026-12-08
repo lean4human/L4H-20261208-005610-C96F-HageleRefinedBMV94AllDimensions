@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H,K\\in M_d(\\mathbb C)$ be Hermitian.",
+      "id": "finite-hermitian-inputs",
+      "lean_fragment": "∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{9,4}$ be the set of $\\binom{13}{4}=715$ ordered words containing nine first letters and four second letters.",
+      "id": "word-count",
+      "lean_fragment": "(hageleWords94 9 4).map",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Evaluate $w(e^H,e^K)$ by replacing the letters by $e^H$ and $e^K$ and multiplying in the order of the word.",
+      "id": "ordered-evaluation",
+      "lean_fragment": "| true :: w => A * hageleEval94 A B w\n  | false :: w => B * hageleEval94 A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}\\bigl(\\exp(9H+4K)\\bigr).",
+      "id": "trace-inequality",
+      "lean_fragment": "(Matrix.trace (NormedSpace.exp ((9 : ℝ) • H + (4 : ℝ) • K))).re ≤\n      (hageleWordMean94 (NormedSpace.exp H) (NormedSpace.exp K)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lean expresses the inequality in $\\mathbb R$ by taking the real parts.",
+      "id": "real-traces",
+      "lean_fragment": "(hageleWordMean94 (NormedSpace.exp H) (NormedSpace.exp K)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ef285e2494e76e9345dc1162a0031b9edc8a7c8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target gives the (9,4) exponential lower bound for complex Hermitian matrices, including trivial dimension zero. It explicitly enumerates the 715 ordered words and uses real traces in the order comparison.",
+      "credit": "Daniel Hägele proposed the general refinement in Open Quantum Problems Problem 40 and states its lower side in arXiv:2611.00129v1, §1, Eq. (1). The registered statement specializes it to (9,4). Theorem 1 covers d ≤ 2 for this bidegree. Section 7(ii)–(iii) discusses earlier untreated or open bidegrees. The fixed trureturing commit supplies the subsequent Lean proof.",
+      "motivation": "The refined Bessis–Moussa–Villani lower bound extends Golden–Thompson from one copy of each exponential to averages of longer ordered products. The bidegree (9,4) asks whether the comparison holds throughout finite dimension.",
+      "statement": "Let $H,K\\in M_d(\\mathbb C)$ be Hermitian. Let $\\mathcal W_{9,4}$ be the set of $\\binom{13}{4}=715$ ordered words containing nine first letters and four second letters. Evaluate $w(e^H,e^K)$ by replacing the letters by $e^H$ and $e^K$ and multiplying in the order of the word. Does the following inequality hold for every finite dimension $d$ and all such $H,K$?\n\n$$\n\\frac{1}{715}\\sum_{w\\in\\mathcal W_{9,4}}\n\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n\\;\\ge\\;\\operatorname{Tr}\\bigl(\\exp(9H+4K)\\bigr).\n$$\n\nThe average is real because reversing the words pairs complex conjugate traces. The trace on the right is real because $\\exp(9H+4K)$ is Hermitian. Lean expresses the inequality in $\\mathbb R$ by taking the real parts.",
+      "title": "Hägele’s refined Bessis–Moussa–Villani lower bound at (9,4) in all finite dimensions"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标以复 Hermitian 矩阵为输入，枚举 715 个有序词，以实部表述指数迹下界，并纳入两边均为零的零维情形。",
+      "credit": "Daniel Hägele 在 Open Quantum Problems 问题 40 提出一般精化，并在 arXiv:2611.00129v1 第 1 节公式 (1) 陈述一般下界。本题取其 (9,4) 特例。Theorem 1 覆盖该参数的 d ≤ 2，§7(ii)–(iii) 讨论较早的未覆盖情形。固定版本的 trureturing 提供后续 Lean 证明。",
+      "motivation": "精化 Bessis–Moussa–Villani 下界把每种指数因子各出现一次的 Golden–Thompson 不等式推广到较长有序词的平均迹。本题固定两种因子分别出现九次和四次，并要求覆盖任意有限维数。",
+      "statement": "设 $H,K\\in M_d(\\mathbb C)$ 为 Hermitian 矩阵。令 $\\mathcal W_{9,4}$ 为恰含九个第一种字母和四个第二种字母的 $\\binom{13}{4}=715$ 个有序词。将两种字母分别替换为 $e^H$ 和 $e^K$，按词的顺序相乘，得到 $w(e^H,e^K)$。对于任意有限维数 $d$ 和任意这样的 $H,K$，下列不等式是否成立？\n\n$$\n\\frac{1}{715}\\sum_{w\\in\\mathcal W_{9,4}}\n\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n\\;\\ge\\;\\operatorname{Tr}\\bigl(\\exp(9H+4K)\\bigr).\n$$\n\n反转词序将各项迹与其复共轭配对，因此平均迹为实数。右侧的 $\\exp(9H+4K)$ 为 Hermitian 矩阵，其迹也为实数。Lean 取两侧的实部，在 $\\mathbb R$ 中表述该不等式。",
+      "title": "Hägele 精化 Bessis–Moussa–Villani 猜想在 (9,4) 的任意有限维下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-005610-C96F-HageleRefinedBMV94AllDimensions",
+  "review_scope": {
+    "boundary_cases": "The paper's usual positive sizes are represented directly. Lean additionally admits Fin 0. Every trace on the empty index type is zero, so d = 0 contributes the equality 0 ≤ 0. In dimension one and for commuting H and K the two quantities agree as well.",
+    "correspondence": {
+      "conclusion": "The real trace of exp(9H + 4K) is at most the real part of the mean of all traces of the ordered products. Reversal conjugates each word trace and permutes the list, so the mean is real. The exponential trace is real by self-adjointness.",
+      "correspondence": "Set α = H and β = K. The paper's A_{9,4} is the trace of S_{13,4} divided by 715, and trace linearity gives the frozen list sum. Real parts preserve both displayed real quantities. The paper writes the mean on the right of ≤ in Eq. (1), and the manuscript writes the same order as ≥.",
+      "definitions": "The word enumeration branches on the first letter and consumes one copy of that letter. The two first-letter classes are disjoint and the empty word is the unique base case, so each admissible length-13 word occurs exactly once. Substitution uses left multiplication in word order and the trace sum is divided by binomial(13,4) = 715.",
+      "hypotheses": "H.IsHermitian and K.IsHermitian are the adjoint-symmetry conditions on H and K. Their exponentials are Hermitian positive definite in positive dimension. The target imposes Hermitian symmetry directly on the inputs to the exponential.",
+      "reviewer": "site-review-3OofCCqQT3Fb8gX280OX9JdkVZQlq_eok8WJTIKQ2Eo",
+      "scope": "Daniel Hägele proposed the general refinement in Open Quantum Problems Problem 40 and states its lower side in arXiv:2611.00129v1, §1, Eq. (1). The registered statement specializes it to (9,4). Theorem 1 covers d ≤ 2 for this bidegree. Section 7(ii)–(iii) discusses earlier untreated or open bidegrees. The fixed trureturing commit supplies the subsequent Lean proof.",
+      "source_statement": "Hägele's arXiv:2611.00129v1, PDF p. 2, §1, Eq. (1), left inequality L_{n,m} at n = 9, m = 4, with the word mean defined immediately above the equation."
+    },
+    "dependencies": "The target imports Mathlib for complex matrices, Hermitian symmetry, unnormalized trace, and the power-series exponential in the matrix L2 operator norm. Its word list and evaluation are defined in the frozen file. The proof candidate separately imports the fixed trureturing module providing exponential_bound94.",
+    "domains": "For every finite size d, H and K range over all complex Hermitian matrices of that same size. Fin d indexes rows and columns. The two natural-number letter counts are fixed to 9 and 4, and the order relation is real.",
+    "nonvacuity": "For d = 1 all scalar real pairs give Hermitian inputs. For H = K = 0 and every positive d both exponentials are identity matrices and the two sides equal d. The target quantifies over noncommuting Hermitian pairs too.",
+    "preparer": "site-publication-3ef285e2494e76e9345dc1162a0031b9edc8a7c8",
+    "reviewer": "site-review-3OofCCqQT3Fb8gX280OX9JdkVZQlq_eok8WJTIKQ2Eo",
+    "source_sha256": "a1bce63a8f4ea455e1cebfc581f55be179bb6c5436de160b98672bb93bb335e4",
+    "target_digest": "9af58ee448adc4bb6533f83421384fe7e4c7330ecf252e65a9e566633f930190"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, PDF p. 2, §1, Equation (1), lower inequality L_{9,4}, and Theorem 1. See PDF p. 3, Lemma 2, and PDF p. 8, §7(ii)–(iii).",
+    "path": "README.md",
+    "prior_credit": "Daniel Hägele proposed the general refinement (Open Quantum Problems, Problem 40). In v1, Theorem 1 proves this bidegree in d ≤ 2. Lemma 2 gives the implication from the product comparison on positive exponentials to the exponential lower bound.",
+    "revision": "3ef285e2494e76e9345dc1162a0031b9edc8a7c8",
+    "sha256": "a1bce63a8f4ea455e1cebfc581f55be179bb6c5436de160b98672bb93bb335e4"
+  },
+  "source_digest": "a1bce63a8f4ea455e1cebfc581f55be179bb6c5436de160b98672bb93bb335e4",
+  "sources": {
+    "README.md": {
+      "sha256": "a1bce63a8f4ea455e1cebfc581f55be179bb6c5436de160b98672bb93bb335e4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- List the ordered binary words with the prescribed numbers of A and B.\nThe Boolean true denotes A and false denotes B. -/\ndef hageleWords94 : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hageleWords94 0 b).map (false :: ·)\n  | a + 1, 0 => (hageleWords94 a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (hageleWords94 a (b + 1)).map (true :: ·) ++\n      (hageleWords94 (a + 1) b).map (false :: ·)\n\n/-- Evaluate the letters as a matrix product in their original order. -/\ndef hageleEval94 {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hageleEval94 A B w\n  | false :: w => B * hageleEval94 A B w\n\nnoncomputable def hageleWordMean94 {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℂ :=\n  ((hageleWords94 9 4).map (fun w => Matrix.trace (hageleEval94 A B w))).sum /\n    (715 : ℂ)\n\n/-- Equation (1), lower inequality, for nine copies of exp H and four of exp K. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →\n    (Matrix.trace (NormedSpace.exp ((9 : ℝ) • H + (4 : ℝ) • K))).re ≤\n      (hageleWordMean94 (NormedSpace.exp H) (NormedSpace.exp K)).re\n",
+    "state": "preparing",
+    "target_digest": "9af58ee448adc4bb6533f83421384fe7e4c7330ecf252e65a9e566633f930190"
+  },
+  "target_id": "proposition"
+}
